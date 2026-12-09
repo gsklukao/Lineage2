@@ -180,11 +180,22 @@ function startCountdown(launchDateStr) {
 
     if (!elements.main) return;
 
+    if (Number.isNaN(launchDate)) {
+        console.error(`launchAt inválido em config.js: "${launchDateStr}"`);
+        elements.main.remove();
+        if (elements.mini) elements.mini.remove();
+        return;
+    }
+
+    let timer = null;
+
     const ticker = () => {
         const distance = launchDate - new Date().getTime();
 
-        if (distance < 0) {
-            elements.main.innerHTML = `<div class="col-span-full py-20 text-gold font-fantasy text-7xl animate-pulse text-center">OPENING NOW</div>`;
+        if (distance <= 0) {
+            clearInterval(timer);
+            elements.main.innerHTML = `<div class="col-span-full py-20 text-gold font-fantasy text-5xl md:text-7xl text-center">SERVIDOR ONLINE</div>`;
+            if (elements.mini) elements.mini.remove();
             return;
         }
 
@@ -215,8 +226,8 @@ function startCountdown(launchDateStr) {
         }
     };
 
+    if (launchDate > Date.now()) timer = setInterval(ticker, 1000);
     ticker();
-    setInterval(ticker, 1000);
 }
 
 /**
