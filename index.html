@@ -13,7 +13,7 @@
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap"
         rel="stylesheet">
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
 
     <script>
         tailwind.config = {
@@ -223,7 +223,7 @@
     </style>
 </head>
 
-<body>
+<body class="overflow-x-clip">
     <!-- Atmosfera Cinematográfica -->
     <div class="fixed inset-0 pointer-events-none z-[60] vignette"></div>
     <div id="particles-container" class="fixed inset-0 pointer-events-none z-[59]"></div>
@@ -278,7 +278,7 @@
                     class="inline-block px-6 py-2 mb-8 text-[10px] font-bold tracking-[0.5em] text-gold uppercase border border-gold/30 bg-gold/5 backdrop-blur-md rounded-full">
                     A Lenda Retorna em Breve
                 </span>
-                <h1 class="font-fantasy gold-gradient-text text-7xl md:text-[10rem] lg:text-[13rem] font-black mb-6 leading-[0.85] tracking-tighter drop-shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
+                <h1 class="font-fantasy gold-gradient-text text-[clamp(2.5rem,8vw,13rem)] font-black mb-6 leading-[0.85] tracking-tighter drop-shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
                     id="server-name">
                     L2 DEGENERATION
                 </h1>
@@ -381,7 +381,6 @@
 
         <!-- Section: Escolha sua Classe (Players) -->
         <section id="classes" class="py-32 bg-gradient-to-b from-l2dark to-l2blue relative overflow-hidden">
-            <div class="absolute inset-0 opacity-10 bg-[url('assets/pattern.png')] pointer-events-none"></div>
             <div class="container mx-auto px-6 relative z-10">
                 <div class="text-center mb-24">
                     <span class="text-gold/50 text-[10px] font-bold tracking-[0.6em] uppercase mb-4 block">A Lenda é
