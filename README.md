@@ -1,57 +1,64 @@
-# ⚔️ Lineage ][ - DEGENERATION | Landing Page Épica
+# L2 Degeneration — landing page de pré-inauguração
 
-Bem-vindo ao repositório da landing page oficial de pré-inauguração do **Lineage ][ - DEGENERATION**. Este site foi desenvolvido com foco em imersão total (Estética 10/10), alta performance e facilidade de configuração.
+Landing page estática para o lançamento de um servidor privado de Lineage II (crônica Interlude), com contador regressivo, rates do servidor, classes em destaque e área de downloads. Todo o conteúdo vem de um único arquivo de configuração.
 
-![Preview](assets/hero_elite.png)
+**Demo:** https://gsklukao.github.io/Lineage2/
 
-## 💎 Características Principais
-- **Estética MMORPG:** Design rústico com texturas de pergaminho, iluminação volumétrica e molduras de UI inspiradas na interface clássica do L2.
-- **Contador Dinâmico:** Countdown inteligente que calcula dias, horas, minutos e segundos para a inauguração.
-- **Configuração Centralizada:** Todo o conteúdo do site (Rates, Links, Datas) é controlado por um único arquivo JS.
-- **Performance:** 100% estático, carregamento instantâneo e otimizado para SEO.
-- **Ícones Lucide:** Iconografia moderna e escalável integrada.
+![Prévia da página](docs/preview.png)
 
-## 🚀 Como Instalar e Rodar
+## Destaques
 
-1. **Abrir localmente:**
-   Basta abrir o arquivo `index.html` em qualquer navegador moderno. Não é necessário servidor web para visualização básica.
+- **Conteúdo 100% configurável:** nome, crônica, data de lançamento, links, rates, classes e downloads ficam em [`config.js`](config.js). O HTML não precisa ser editado.
+- **Contador regressivo** com fuso horário explícito. Depois da data, a página troca automaticamente para "Servidor online" e para de atualizar.
+- **Visual temático:** tipografia Cinzel, gradientes dourados, luzes ambientes e animações de entrada com `IntersectionObserver` (cada elemento anima uma vez só).
+- **Responsivo:** o título escala com a largura da tela e não há rolagem lateral no celular.
+- **Sem build:** HTML, JavaScript puro e Tailwind via CDN. Basta abrir o `index.html`.
 
-## 🔧 Configuração (O Coração do Site)
+## Configuração
 
-Toda a personalização é feita no arquivo `config.js`. Você não precisa mexer no código HTML ou CSS para atualizar o conteúdo.
+Edite [`config.js`](config.js):
 
-### Como atualizar a data de inauguração:
-No arquivo `config.js`, altere a linha `launchAt`:
-```javascript
-launchAt: "2026-04-15T18:00:00", // Formato: AAAA-MM-DDTHH:MM:SS
+```js
+const SERVER_CONFIG = {
+    serverName: "L2 DEGENERATION",
+    chronicle: "Interlude (C6)",
+    launchAt: "2026-03-20T20:00:00-03:00", // ISO 8601 com fuso (-03:00 = Brasília)
+    links: { register: "#register", download: "#download", discord: "https://discord.gg/..." },
+    features: [
+        { title: "Exp Rate", value: "50x", icon: "zap" }, // icon = nome de ícone do Lucide
+        // ...
+    ],
+    preInauguration: { /* título, descrição e destaques do evento */ },
+    downloads: [ /* cliente e updater */ ],
+    classes: [ /* nome, descrição, cor, tag e ícone */ ]
+};
 ```
 
-### Como alterar as Rates:
-Edite o array `features`:
-```javascript
-features: [
-    { title: "EXP/SP", value: "x50", icon: "zap" },
-    { title: "ADENA", value: "x35", icon: "coins" },
-    // ...
-]
+Os ícones usam os nomes de [lucide.dev/icons](https://lucide.dev/icons). Se `launchAt` for inválido, o contador é ocultado e o erro aparece no console.
+
+## Rodando localmente
+
+Abra o `index.html` no navegador ou sirva a pasta:
+
+```bash
+python -m http.server 8000
+# http://localhost:8000
 ```
 
-## 🌐 Como Disponibilizar (Hospedagem)
+## Estrutura
 
-### 1. GitHub Pages (Grátis e Rápido)
-1. Crie um repositório no seu GitHub.
-2. Suba os arquivos (via `git push`).
-3. Vá em **Settings > Pages**.
-4. Em "Branch", selecione `main` e salve. Seu site estará online em minutos!
+```
+index.html   layout, tema do Tailwind e estilos da página
+script.js    renderização a partir do config, contador e animações de scroll
+config.js    todo o conteúdo editável
+assets/      imagens de fundo, chefes e texturas
+cursor/      cursores personalizados
+```
 
-### 2. Vercel ou Netlify
-- Basta conectar sua conta do GitHub e selecionar este repositório. O deploy é automático a cada alteração que você fizer.
+## Limitações conhecidas
 
-## 🛠️ Tecnologias Utilizadas
-- **HTML5 & CSS3**
-- **Tailwind CSS** (Estilização via CDN)
-- **JavaScript ES6+** (Lógica de renderização e contador)
-- **Lucide Icons** (Iconografia)
+- O Tailwind via CDN é prático para uma página estática, mas gera CSS no navegador. Para produção com muito tráfego, o ideal é compilar com o Tailwind CLI.
 
----
-*Desenvolvido para a elite do Lineage ][. THE LEGEND NEVER DIES.*
+## Aviso
+
+Projeto de fã, sem vínculo com a NCSOFT. Lineage II é marca registrada da NCSOFT Corporation.
